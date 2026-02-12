@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>Masterclass UML · Magath NAEL · FORCE N · Sénégal</title>
+    
+    <!-- Polices & icônes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    
+    <style>
+        /* ========== VARIABLES & RESET ========== */
+        :root {
+            --primary: #0a3a4f;
+            --primary-light: #1d5a70;
+            --accent: #2a7faa;
+            --accent-soft: #3c9bd6;
+            --success: #1b8c5c;
+            --warning: #e68a2e;
+            --danger: #c0392b;
+            --bg-light: #f8fcff;
+            --dark-bg: #0c2c38;
+            --text-primary: #0a1e2c;
+            --text-secondary: #1d495a;
+            --border-soft: rgba(42, 127, 170, 0.1);
+            --shadow: 0 20px 35px -12px rgba(0, 45, 65, 0.25);
+            --shadow-lg: 0 30px 60px rgba(0, 45, 65, 0.3);
+            --radius-xl: 48px;
+            --radius-lg: 32px;
+            --radius-md: 24px;
+            --radius-sm: 16px;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Mode sombre */
+        [data-theme="dark"] {
+            --primary: #1a5a7e;
+            --text-primary: #e5f0f8;
+            --text-secondary: #a8d1e8;
+            --bg-light: #1a2f3f;
+            --border-soft: rgba(42, 127, 170, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #e7f0f8, #d4e3ed);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 1rem;
+            transition: var(--transition);
+        }
+
+        body[data-theme="dark"] {
+            background: linear-gradient(145deg, #0a1a2f, #0f2640);
+        }
+
+        .master-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .master-container {
+            background: rgba(15, 35, 55, 0.9);
+            border-color: rgba(42, 127, 170, 0.3);
+        }
+
+        /* ========== HEADER AMÉLIORÉ ========== */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .header-left { flex: 1; min-width: 300px; }
+        .header-right {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        /* ========== TYPOGRAPHIE ========== */
+        h1 {
+            font-size: clamp(2.4rem, 8vw, 3.8rem);
+            font-weight: 800;
+            background: linear-gradient(145deg, #003153, #1a546b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-left: 12px solid var(--accent);
+            padding-left: 1.8rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.1;
+        }
+
+        [data-theme="dark"] h1 {
+            background: linear-gradient(145deg, #4db8e8, #2a7faa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 5vw, 2.1rem);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #0b3a4a;
+            border-bottom: 3px solid rgba(42, 127, 170, 0.2);
+            padding-bottom: 0.6rem;
+            scroll-margin-top: 80px;
+        }
+
+        [data-theme="dark"] h2 {
+            color: #a8d1e8;
+        }
+
+        h2 i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #1e4f66;
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        [data-theme="dark"] h3 {
+            color: #5db8d8;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: #0a4a62;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        [data-theme="dark"] h4 {
+            color: #6ec5e0;
+        }
+
+        /* ========== BADGES ========== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            box-shadow: 0 8px 16px rgba(0, 65, 110, 0.3);
+            letter-spacing: 0.3px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 65, 110, 0.4);
+        }
+
+        .badge-soft {
+            background: #eaf0f9;
+            color: var(--primary-light);
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        [data-theme="dark"] .badge-soft {
+            background: rgba(42, 127, 170, 0.2);
+            color: #a8d1e8;
+        }
+
+        .badge-accent {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+
+        /* ========== CARTES ========== */
+        .card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 1.6rem;
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-soft);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            border-color: var(--accent-soft);
+            box-shadow: 0 12px 28px rgba(42, 127, 170, 0.12);
+            transform: translateY(-4px);
+        }
+
+        [data-theme="dark"] .card {
+            background: rgba(25, 45, 65, 0.8);
+            border-color: rgba(42, 127, 170, 0.2);
+        }
+
+        .card-highlight {
+            background: #f0f9ff;
+            border-left: 8px solid var(--accent);
+        }
+
+        [data-theme="dark"] .card-highlight {
+            background: rgba(42, 127, 170, 0.1);
+            border-left-color: var(--accent-soft);
+        }
+
+        /* ========== FORMATEUR ========== */
+        .trainer-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: linear-gradient(125deg, #ffffff, #f0f8fe);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin: 2rem 0;
+            border: 2px solid #cde3f0;
+            box-shadow: 0 15px 30px -12px rgba(21, 94, 117, 0.15);
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .trainer-card {
+            background: linear-gradient(125deg, rgba(25, 45, 65, 0.9), rgba(10, 30, 50, 0.9));
+            border-color: rgba(42, 127, 170, 0.3);
+        }
+
+        .trainer-card:hover {
+            box-shadow: 0 20px 40px rgba(21, 94, 117, 0.25);
+        }
+
+        .trainer-avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(145deg, #0d4b5e, #093543);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4.5rem;
+            color: white;
+            border: 5px solid white;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .trainer-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #003350;
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+        }
+
+        [data-theme="dark"] .trainer-name {
+            color: #5db8d8;
+        }
+
+        .trainer-title {
+            font-size: 1.1rem;
+            color: #1a6b8a;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        [data-theme="dark"] .trainer-title {
+            color: #5db8d8;
+        }
+
+        .trainer-bio {
+            font-size: 1rem;
+            color: #1d495a;
+            line-height: 1.6;
+        }
+
+        [data-theme="dark"] .trainer-bio {
+            color: #a8d1e8;
+        }
+
+        .trainer-social {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .trainer-social a {
+            background: #e3f0fa;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            color: #0a3144;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(42, 127, 170, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .trainer-social a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        [data-theme="dark"] .trainer-social a {
+            background: rgba(42, 127, 170, 0.15);
+            color: #5db8d8;
+        }
+
+        /* ========== TABLE DES MATIÈRES ========== */
+        .toc-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0 2.5rem;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .toc-panel {
+            background: rgba(25, 45, 65, 0.8);
+            border-color: rgba(42, 127, 170, 0.3);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .toc-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        .toc-item a {
+            text-decoration: none;
+            color: #103d52;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        [data-theme="dark"] .toc-item a {
+            color: #5db8d8;
+        }
+
+        .toc-item a:hover {
+            background: #d4e6ff;
+            padding-left: 1.3rem;
+            color: #003b6a;
+            border-color: var(--accent-soft);
+        }
+
+        [data-theme="dark"] .toc-item a:hover {
+            background: rgba(42, 127, 170, 0.2);
+            color: #a8d1e8;
+        }
+
+        .toc-item i {
+            color: var(--accent);
+        }
+
+        /* ========== MERMAID ========== */
+        .mermaid-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2edf2;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .mermaid-wrapper {
+            background: rgba(25, 45, 65, 0.8);
+            border-color: rgba(42, 127, 170, 0.2);
+        }
+
+        .mermaid {
+            background: transparent;
+            width: 100%;
+        }
+
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ========== EXPLICATIONS ========== */
+        .explain-box {
+            background: #f3faff;
+            border-left: 8px solid var(--accent);
+            padding: 1.3rem 1.8rem;
+            border-radius: 20px;
+            margin: 1.2rem 0 2rem;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .explain-box {
+            background: rgba(42, 127, 170, 0.1);
+            border-left-color: var(--accent-soft);
+        }
+
+        .example-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-right: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ========== TABLEAUX ========== */
+        .table-uml {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
+            margin: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .table-uml {
+            background: rgba(25, 45, 65, 0.8);
+        }
+
+        .table-uml th {
+            background: #1c4e66;
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        [data-theme="dark"] .table-uml th {
+            background: #0a3a4f;
+        }
+
+        .table-uml td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2ecf5;
+            background: #fdfdfe;
+        }
+
+        [data-theme="dark"] .table-uml td {
+            background: rgba(15, 35, 55, 0.6);
+            border-bottom-color: rgba(42, 127, 170, 0.1);
+        }
+
+        .table-uml tr:hover td {
+            background: #f0f8ff;
+        }
+
+        [data-theme="dark"] .table-uml tr:hover td {
+            background: rgba(42, 127, 170, 0.1);
+        }
+
+        /* ========== BOUTONS ========== */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: 2px solid transparent;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(0, 75, 120, 0.25);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(42, 127, 170, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:focus {
+            outline: 2px solid var(--accent-soft);
+            outline-offset: 2px;
+        }
+
+        /* ========== CODE ========== */
+        .code-block {
+            background: #0a1a29;
+            color: #cde3ff;
+            padding: 1.4rem;
+            border-radius: 18px;
+            font-family: var(--font-mono);
+            border-left: 6px solid var(--accent-soft);
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* ========== GRILLES ========== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ========== MODE SOMBRE TOGGLE ========== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-force {
+            background: #02131e;
+            color: #b3d9f0;
+            padding: 2.8rem;
+            border-radius: var(--radius-lg);
+            margin-top: 4rem;
+            border-bottom: 5px solid #0077be;
+            transition: var(--transition);
+        }
+
+        /* ========== INFO NOTE ========== */
+        .info-note {
+            background: #e7f3fa;
+            padding: 1rem 1.4rem;
+            border-radius: 16px;
+            color: #0b4a5e;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        [data-theme="dark"] .info-note {
+            background: rgba(42, 127, 170, 0.1);
+            color: #a8d1e8;
+            border-left-color: var(--accent-soft);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .master-container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .header-container {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .master-container {
+                padding: 1.5rem;
+                border-radius: var(--radius-lg);
+            }
+
+            h1 {
+                font-size: 2rem;
+                padding-left: 1.2rem;
+                border-left-width: 8px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .trainer-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.8rem;
+            }
+
+            .trainer-avatar {
+                margin: 0 auto;
+            }
+
+            .trainer-social {
+                justify-content: center;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .master-container {
+                padding: 1rem;
+                border-radius: 24px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+                gap: 0.5rem;
+            }
+
+            h2 i {
+                font-size: 1.5rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                gap: 1rem;
+            }
+
+            .badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .code-block {
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-in {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        section {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        /* ========== MISC ========== */
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent-soft);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-soft), transparent);
+            margin: 2rem 0;
+        }
+
+        .glossary-term {
+            font-weight: 700;
+            color: #0a3144;
+        }
+
+        [data-theme="dark"] .glossary-term {
+            color: #5db8d8;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        [data-theme="dark"] ::-webkit-scrollbar-track {
+            background: #1a2f3f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-soft);
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="master-container">
+    <!-- ========== HEADER ========== -->
+    <div class="header-container">
+        <div class="header-left">
+            <h1>🎓 UML Masterclass</h1>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem;">
+                <span class="badge">
+                    <i class="fas fa-bolt"></i> FORCE N Sénégal
+                </span>
+                <span class="badge-soft">
+                    <i class="far fa-clock"></i> 16 sections • 40+ exercices
+                </span>
+            </div>
+        </div>
+        <div class="header-right">
+            <span style="background: #1e5a7d; color: white; padding: 0.6rem 1.5rem; border-radius: 60px; font-weight: 600; font-size: 0.9rem;">
+                <i class="fas fa-cubes"></i> 13 diagrammes
+            </span>
+            <span style="background: #17744c; color: white; padding: 0.6rem 1.5rem; border-radius: 60px; font-weight: 600; font-size: 0.9rem;">
+                <i class="fas fa-star"></i> Principes SOLID
+            </span>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ========== FORMATEUR ========== -->
+    <div class="trainer-card">
+        <div class="trainer-avatar">
+            <i class="fas fa-chalkboard-user"></i>
+        </div>
+        <div style="flex: 1;">
+            <div class="trainer-name">Magath NAEL</div>
+            <div class="trainer-title">
+                <i class="fas fa-database"></i> Ingénieur Données & Architecture
+                <span style="background: var(--primary); color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.85rem;">FORCE N</span>
+            </div>
+           
+            <div class="trainer-social">
+                <a href="javascript:void(0)"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="javascript:void(0)"><i class="fab fa-github"></i> GitHub</a>
+                <a href="javascript:void(0)"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TABLE DES MATIÈRES ========== -->
+    <div class="toc-panel">
+        <h3 style="margin-top: 0; display: flex; gap: 0.8rem; align-items: center;">
+            <i class="fas fa-map-signs"></i> Navigation rapide
+        </h3>
+        <div class="toc-grid" id="toc-dynamic"></div>
+    </div>
+
+    <!-- ========== SECTION 1 ========== -->
+    <h2 id="definition"><i class="fas fa-cube"></i> 1. UML : langage universel de modélisation</h2>
+    <div class="grid-2">
+        <div class="card card-highlight">
+            <p style="font-size: 1.1rem; font-weight: 550; margin-bottom: 1rem;">
+                <strong>UML (Unified Modeling Language)</strong> est un langage graphique standardisé par l'OMG pour <strong>visualiser, spécifier, construire et documenter</strong> les artefacts d'un système logiciel.
+            </p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 0.8rem;">
+                    <i class="fas fa-check-circle" style="color: #1c8b5c; margin-right: 0.5rem;"></i>
+                    <strong>Indépendant</strong> – Java, Python, C#, Go, Rust...
+                </li>
+                <li style="margin-bottom: 0.8rem;">
+                    <i class="fas fa-check-circle" style="color: #1c8b5c; margin-right: 0.5rem;"></i>
+                    <strong>13 diagrammes</strong> – 6 structurels + 7 comportementaux
+                </li>
+                <li style="margin-bottom: 0.8rem;">
+                    <i class="fas fa-check-circle" style="color: #1c8b5c; margin-right: 0.5rem;"></i>
+                    <strong>Standard OMG</strong> – Adopté par 90%+ des grandes organisations
+                </li>
+                <li>
+                    <i class="fas fa-check-circle" style="color: #1c8b5c; margin-right: 0.5rem;"></i>
+                    <strong>Agile-friendly</strong> – Adapté au développement itératif
+                </li>
+            </ul>
+        </div>
+        <div class="card" style="background: #f0f8ff;">
+            <h4 style="margin-top: 0; margin-bottom: 1.2rem;">
+                <i class="fas fa-timeline"></i> Évolution historique
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <span style="background: #003f5f; color: white; padding: 0.3rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem; min-width: 60px;">1995</span>
+                    <span>Booch, Jacobson, Rumbaugh unissent leurs méthodes</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <span style="background: #003f5f; color: white; padding: 0.3rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem; min-width: 60px;">1997</span>
+                    <span>UML 1.0 – Standardisation par l'OMG</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <span style="background: #003f5f; color: white; padding: 0.3rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem; min-width: 60px;">2004</span>
+                    <span>UML 2.0 – 13 diagrammes officialisés</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <span style="background: #1b8c5c; color: white; padding: 0.3rem 1rem; border-radius: 30px; font-weight: 600; font-size: 0.85rem; min-width: 60px;">2015</span>
+                    <span><strong>UML 2.5</strong> – Version actuelle (stable)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ========== SECTION 2 : DIAGRAMMES ========== -->
+    <h2 id="diagrammes"><i class="fas fa-sitemap"></i> 2. Panorama des 13 diagrammes</h2>
+    <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="card">
+            <h4 style="display: flex; align-items: center; gap: 0.6rem; margin-top: 0;">
+                <i class="fas fa-building" style="color: var(--accent);"></i> Structurels (6)
+            </h4>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.7rem;"><strong>📦 Classes</strong> – Cœur métier, POO</li>
+                <li style="margin-bottom: 0.7rem;"><strong>🔷 Objets</strong> – Instances concrètes</li>
+                <li style="margin-bottom: 0.7rem;"><strong>⚙️ Composants</strong> – Modules logiciels</li>
+                <li style="margin-bottom: 0.7rem;"><strong>🖥️ Déploiement</strong> – Nœuds physiques</li>
+                <li style="margin-bottom: 0.7rem;"><strong>📂 Paquetages</strong> – Organisation logique</li>
+                <li><strong>🔗 Structure composite</strong> – Composition interne</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4 style="display: flex; align-items: center; gap: 0.6rem; margin-top: 0;">
+                <i class="fas fa-play-circle" style="color: var(--accent);"></i> Comportementaux (7)
+            </h4>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.7rem;"><strong>👥 Cas d'utilisation</strong> – Fonctionnalités</li>
+                <li style="margin-bottom: 0.7rem;"><strong>⏳ Séquence</strong> – Interactions temps réel</li>
+                <li style="margin-bottom: 0.7rem;"><strong>💬 Communication</strong> – Échanges messages</li>
+                <li style="margin-bottom: 0.7rem;"><strong>⚛️ États</strong> – Cycle de vie</li>
+                <li style="margin-bottom: 0.7rem;"><strong>🔄 Activité</strong> – Workflows &amp; processus</li>
+                <li style="margin-bottom: 0.7rem;"><strong>🎯 Interaction</strong> – Vue d'ensemble</li>
+                <li><strong>⏱️ Timing</strong> – Contraintes temporelles</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 3 : CLASSES ========== -->
+    <h2 id="class-diagram"><i class="fas fa-layer-group"></i> 3. Diagramme de classes – Pilier central</h2>
+    <div class="explain-box">
+        <span class="example-badge"><i class="fas fa-star"></i> Le plus important</span>
+        Le diagramme de classes décrit la structure statique : classes, attributs, méthodes et relations. C'est le point de départ de toute modélisation orientée objet.
+    </div>
+    <div class="mermaid-wrapper">
+        <pre class="mermaid">
+classDiagram
+    class Client {
+        -String id
+        -String nom
+        -String email
+        -String telephone
+        +getInfos() String
+        +ajouterCompte(CompteBancaire) void
+        +obtenirComptes() List
+    }
+    
+    class CompteBancaire {
+        -String numero
+        -double solde
+        -String type
+        -Date dateCreation
+        +deposer(double) void
+        +retirer(double) boolean
+        +virer(CompteBancaire, double) boolean
+        +afficherSolde() double
+    }
+    
+    class Transaction {
+        -String id
+        -double montant
+        -Date date
+        -String type
+        +effectuer() boolean
+        +annuler() boolean
+        +obtenirDetails() String
+    }
+    
+    class Employe {
+        -String matricule
+        -String nom
+        -String poste
+        -double salaire
+        +assignerClient(Client) void
+        +obtenirClients() List
+    }
+    
+    class Banque {
+        -String nom
+        -String siege
+        +ajouterEmploye(Employe) void
+        +getClients() List
+    }
+    
+    class CompteCourant {
+        -double decouvertAutorise
+        +calculerAgios() double
+    }
+    
+    class CompteEpargne {
+        -double tauxInteret
+        +calculerInterets() double
+    }
+    
+    Client "1" --> "0..*" CompteBancaire : possède
+    CompteBancaire "1" --> "0..*" Transaction : enregistre
+    Employe "1" --> "0..*" Client : gère
+    Banque "1" *-- "1..*" Employe : emploie
+    CompteCourant --|> CompteBancaire : spécialise
+    CompteEpargne --|> CompteBancaire : spécialise
+        </pre>
+    </div>
+
+    <div class="info-note">
+        <i class="fas fa-info-circle"></i>
+        <strong>Légende :</strong> La composition (◆) lie le cycle de vie : destruction de Banque = destruction automatique des Employés. L'héritage (▷) spécialise : CompteCourant et CompteEpargne héritent de CompteBancaire.
+    </div>
+
+    <!-- ========== SECTION 4 : RELATIONS ========== -->
+    <h2 id="relations"><i class="fas fa-link"></i> 4. Relations – Référence complète</h2>
+    <table class="table-uml">
+        <thead>
+            <tr>
+                <th>Type de relation</th>
+                <th>Notation</th>
+                <th>Multiplicité</th>
+                <th>Exemple</th>
+                <th>Java</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Association</strong></td>
+                <td>─────</td>
+                <td>1, 0..1, *, 0..*</td>
+                <td>Client ───── Compte</td>
+                <td><code>List&lt;Compte&gt;</code></td>
+            </tr>
+            <tr>
+                <td><strong>Héritage</strong></td>
+                <td>────▷</td>
+                <td>-</td>
+                <td>CompteCourant ▷ Compte</td>
+                <td><code>extends</code></td>
+            </tr>
+            <tr>
+                <td><strong>Composition</strong></td>
+                <td>────◆</td>
+                <td>1, 1..*</td>
+                <td>Banque ◆── Siège</td>
+                <td><code>new Siege()</code></td>
+            </tr>
+            <tr>
+                <td><strong>Agrégation</strong></td>
+                <td>────◇</td>
+                <td>*</td>
+                <td>Équipe ◇── Joueur</td>
+                <td><code>List&lt;Joueur&gt;</code></td>
+            </tr>
+            <tr>
+                <td><strong>Dépendance</strong></td>
+                <td>- - - ></td>
+                <td>-</td>
+                <td>Service ⤳ Logger</td>
+                <td><code>logger.info()</code></td>
+            </tr>
+            <tr>
+                <td><strong>Réalisation</strong></td>
+                <td>- - - ▷</td>
+                <td>-</td>
+                <td>Commande ⤳▷ IPayable</td>
+                <td><code>implements</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-top: 2rem;">
+        <div class="card">
+            <h4 style="margin-top: 0;"><i class="fas fa-cubes"></i> Composition vs Agrégation</h4>
+            <p><strong>Composition (◆)</strong> : cycle de vie lié. Si le parent disparaît, les enfants aussi.</p>
+            <p style="margin-top: 0.8rem; margin-bottom: 0;"><strong>Exemple :</strong> Banque ◆── Siège</p>
+        </div>
+        <div class="card">
+            <h4 style="margin-top: 0;"><i class="fas fa-share-nodes"></i> Agrégation (◇)</h4>
+            <p><strong>Agrégation (◇)</strong> : cycle de vie indépendant. Les enfants peuvent survivre sans parent.</p>
+            <p style="margin-top: 0.8rem; margin-bottom: 0;"><strong>Exemple :</strong> Équipe ◇── Joueur</p>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 5 : EXERCICES ========== -->
+    <h2 id="exercices"><i class="fas fa-pen-to-square"></i> 5. Exercices pratiques guidés</h2>
+
+    <h3 style="color: #1e6fa5;">🏦 Exercice 1 : Système bancaire (8 min)</h3>
+    <div style="background: #e7f0fc; border-radius: 24px; padding: 1.8rem; border-left: 10px solid #1e6fa5; margin-bottom: 2rem;">
+        <div class="grid-2">
+            <div>
+                <h4 style="color: #003f5f; margin-top: 0;">📋 Énoncé</h4>
+                <p><strong>Modélisez un système bancaire avec :</strong></p>
+                <ul>
+                    <li>Client, CompteBancaire, Transaction, Employé, Banque</li>
+                    <li>Deux types de comptes : CompteCourant (découvert) et CompteEpargne (taux intérêt)</li>
+                </ul>
+                <h4 style="color: #003f5f; margin-top: 1.5rem;">🔗 Relations attendues</h4>
+                <ul>
+                    <li>Client <strong>1 → * </strong>CompteBancaire</li>
+                    <li>CompteBancaire <strong>1 → * </strong>Transaction</li>
+                    <li>Employé <strong>1 → * </strong>Client (gère)</li>
+                    <li>Banque <strong>1 ◆ 1..*</strong> Employé</li>
+                </ul>
+                <button id="showExercise1" class="btn" style="margin-top: 1rem;">
+                    <i class="fas fa-lightbulb"></i> Afficher la solution
+                </button>
+            </div>
+            <div id="exercise1-solution" style="display: none;">
+                <div class="code-block" style="background: #06212e; font-size: 0.9rem;">✅ SOLUTION ATTENDUE :
+
+Le diagramme présenté en section 3 répond à cet exercice.
+
+Multiplicités respectées :
+• 1 Client → 0..* Comptes
+• 1 Compte → 0..* Transactions  
+• 1 Employé → 0..* Clients
+• 1 Banque ◆ 1..* Employés
+
+Héritage :
+• CompteCourant ▷ CompteBancaire
+• CompteEpargne ▷ CompteBancaire
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 style="color: #0e6245;">📚 Exercice 2 : Gestion de bibliothèque (10 min)</h3>
+    <div style="background: #f0fdf4; border-radius: 24px; padding: 1.8rem; border-left: 10px solid #0e6245;">
+        <div class="grid-2">
+            <div>
+                <h4 style="color: #0e5a3f; margin-top: 0;">📖 Entités</h4>
+                <ul>
+                    <li>Livre (ISBN, titre, année)</li>
+                    <li>Membre (id, nom, email)</li>
+                    <li>Emprunt (dateEmprunt, dateRetour, amende)</li>
+                    <li>Auteur (nom, nationalité)</li>
+                    <li>Catégorie (libelle, description)</li>
+                </ul>
+                <h4 style="color: #0e5a3f; margin-top: 1.5rem;">🔗 Cas complexes</h4>
+                <ul>
+                    <li><strong>Many-to-many :</strong> Livre ↔ Auteur</li>
+                    <li><strong>One-to-many :</strong> Membre → Emprunt</li>
+                    <li><strong>Methods métier :</strong> calculerAmende(), renouvelerEmprunt()</li>
+                </ul>
+                <button id="showExercise2" class="btn" style="margin-top: 1rem; background: #0e6245;">
+                    <i class="fas fa-diagram-project"></i> Voir diagramme
+                </button>
+            </div>
+            <div id="exercise2-diagram" style="display: none;" class="mermaid-wrapper">
+                <pre class="mermaid">
+classDiagram
+    class Livre {
+        -String isbn
+        -String titre
+        -int annee
+        -int copiesDisponibles
+        +emprunter() boolean
+        +retourner() void
+        +estDisponible() boolean
+    }
+    
+    class Auteur {
+        -String nom
+        -String nationalite
+        -int anneeNaissance
+        +obtenirBiographie() String
+    }
+    
+    class Membre {
+        -String id
+        -String nom
+        -String email
+        -Date dateAdheision
+        +emprunter(Livre) boolean
+        +retourner(Livre) void
+        +obtenirAmendes() double
+    }
+    
+    class Emprunt {
+        -String id
+        -Date dateEmprunt
+        -Date dateRetourPrevue
+        -Date dateRetourReel
+        -double amende
+        +calculerAmende() double
+        +renouveler() boolean
+    }
+    
+    class Categorie {
+        -String libelle
+        -String description
+        +obtenirLivres() List
+    }
+    
+    Auteur "*" -- "*" Livre : écrit
+    Livre "*" -- "1" Categorie : classée
+    Membre "1" -- "*" Emprunt : effectue
+    Emprunt "*" -- "1" Livre : concerne
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 6 : COMPORTEMENTAUX ========== -->
+    <h2 id="comportementaux"><i class="fas fa-chart-line"></i> 6. Diagrammes comportementaux</h2>
+    
+    <h3>👥 Cas d'utilisation – Bibliothèque</h3>
+    <div class="mermaid-wrapper">
+        <pre class="mermaid">
+usecaseDiagram
+    actor Adherent
+    actor Bibliothecaire
+    actor Administrateur
+    
+    Adherent --> (Consulter catalogue)
+    Adherent --> (Emprunter document)
+    Adherent --> (Prolonger pret)
+    Adherent --> (Reserver document)
+    
+    Bibliothecaire --> (Valider retour)
+    Bibliothecaire --> (Gerer amendes)
+    Bibliothecaire --> (Gerer stock)
+    
+    Administrateur --> (Gerer utilisateurs)
+    Administrateur --> (Gerer tarifs)
+    
+    (Emprunter document) ..> (Verifier cotisation) : <<include>>
+    (Prolonger pret) ..> (Verifier eligibilite) : <<extend>>
+    (Valider retour) --> (Calculer amende)
+        </pre>
+    </div>
+
+    <h3>⏳ Séquence – Emprunt de document</h3>
+    <div class="mermaid-wrapper">
+        <pre class="mermaid">
+sequenceDiagram
+    participant A as Adhérent
+    participant B as Bibliothèque
+    participant D as BD
+    participant N as Notification
+    
+    A->>B: Demander emprunt(isbn)
+    B->>D: Vérifier disponibilité
+    D-->>B: OK - 1 copie libre
+    B->>D: Créer emprunt
+    D-->>B: Emprunt créé
+    B->>N: Envoyer confirmation
+    N-->>A: Email + QR code
+    B-->>A: Document prêté (21 jours)
+        </pre>
+    </div>
+
+    <div class="grid-2">
+        <div>
+            <h3>🔄 Activité – Retour d'un document</h3>
+            <div class="mermaid-wrapper">
+                <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Retour_demande
+    Retour_demande --> Scanner_isbn
+    Scanner_isbn --> Verifier_etat
+    Verifier_etat --> Verifier_delai
+    Verifier_delai --> Calculer_amende : si retard
+    Verifier_delai --> Enregistrer : sinon
+    Calculer_amende --> Payer_amende
+    Payer_amende --> Enregistrer
+    Enregistrer --> Remise_en_rayon
+    Remise_en_rayon --> [*]
+                </pre>
+            </div>
+        </div>
+        <div>
+            <h3>⚛️ États – Cycle de vie d'un document</h3>
+            <div class="mermaid-wrapper">
+                <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Disponible
+    Disponible --> Emprunte : emprunter()
+    Emprunte --> Disponible : retourner()
+    Emprunte --> Perdu : declarer_perte()
+    Perdu --> [*] : retirer_collection()
+    Disponible --> Reserve : reserver()
+    Reserve --> Emprunte : emprunter()
+    Reserve --> Disponible : annuler()
+    Disponible --> Maintenance : entretien()
+    Maintenance --> Disponible : reparation_ok()
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 7 : SOLID ========== -->
+    <h2 id="solid"><i class="fas fa-crown"></i> 7. Principes SOLID – Fondements du design</h2>
+    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <button class="btn solid-btn" data-solid="s" style="background: #d32f2f;">S – Single</button>
+        <button class="btn solid-btn" data-solid="o" style="background: #f57c00;">O – Open/Closed</button>
+        <button class="btn solid-btn" data-solid="l" style="background: #0288d1;">L – Liskov</button>
+        <button class="btn solid-btn" data-solid="i" style="background: #7b1fa2;">I – Interface</button>
+        <button class="btn solid-btn" data-solid="d" style="background: #00796b;">D – Dependency</button>
+    </div>
+    <div id="solid-display" class="code-block" style="background: #0a1d2e; min-height: 180px;">
+        👆 Cliquez sur un principe pour un exemple concret en Java.
+    </div>
+
+    <!-- ========== SECTION 8 : CODE ========== -->
+    <h2 id="code-generation"><i class="fas fa-file-code"></i> 8. Génération de code – UML → Java/Python</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h4 style="margin-top: 0;">UML Source</h4>
+            <div style="background: #0a1a2f; color: white; padding: 1rem; border-radius: 16px; font-family: monospace; font-size: 0.85rem; line-height: 1.5;">
+┌──────────────────┐<br>
+│    Personne      │<br>
+├──────────────────┤<br>
+│ - nom: String    │<br>
+│ - age: int       │<br>
+├──────────────────┤<br>
+│ + getNom()       │<br>
+│ + setNom(String) │<br>
+└──────────────────┘
+            </div>
+        </div>
+        <div>
+            <div style="display: flex; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <button id="gen-java" class="btn"><i class="fab fa-java"></i> Java</button>
+                <button id="gen-python" class="btn" style="background: #226f54;"><i class="fab fa-python"></i> Python</button>
+                <button id="gen-kotlin" class="btn" style="background: #7f52ff;"><i class="fab fa-kotlin"></i> Kotlin</button>
+            </div>
+            <pre id="code-output" class="code-block">// Sélectionnez un langage</pre>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 9 : OUTILS ========== -->
+    <h2 id="outils"><i class="fas fa-toolbox"></i> 9. Outils de modélisation UML</h2>
+    <div class="grid-3">
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📐</div>
+            <h4 style="margin-top: 0;">Draw.io</h4>
+            <p style="font-size: 0.9rem; color: #666;">Gratuit, cloud, simple.</p>
+        </div>
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💬</div>
+            <h4 style="margin-top: 0;">PlantUML</h4>
+            <p style="font-size: 0.9rem; color: #666;">Texte → Diagramme, Git-friendly.</p>
+        </div>
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⭐</div>
+            <h4 style="margin-top: 0;">StarUML</h4>
+            <p style="font-size: 0.9rem; color: #666;">Dédié UML, professionnel.</p>
+        </div>
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">☁️</div>
+            <h4 style="margin-top: 0;">Lucidchart</h4>
+            <p style="font-size: 0.9rem; color: #666;">Cloud, collaboratif, payant.</p>
+        </div>
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏢</div>
+            <h4 style="margin-top: 0;">EA</h4>
+            <p style="font-size: 0.9rem; color: #666;">Enterprise Architect, complet.</p>
+        </div>
+        <div class="card" style="text-align: center; cursor: pointer; border: 2px solid transparent; transition: var(--transition);" onmouseover="this.style.borderColor='var(--accent)'; this.style.background='#f0f8ff';" onmouseout="this.style.borderColor='transparent'; this.style.background='white';">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+            <h4 style="margin-top: 0;">VP</h4>
+            <p style="font-size: 0.9rem; color: #666;">Visual Paradigm, puissant.</p>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 10 : RESSOURCES ========== -->
+    <h2 id="ressources"><i class="fas fa-graduation-cap"></i> 10. Ressources & Certifications OMG</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h4 style="margin-top: 0;"><i class="fas fa-book"></i> Livres essentiels</h4>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.8rem;"><strong>UML 2 Certification Guide</strong> – Weilkiens (★★★★★)</li>
+                <li style="margin-bottom: 0.8rem;"><strong>Head First OOA&D</strong> – O'Reilly (★★★★★)</li>
+                <li style="margin-bottom: 0.8rem;"><strong>Applying UML and Patterns</strong> – Larman (★★★★)</li>
+                <li><strong>Clean Code</strong> – Robert Martin (★★★★★)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4 style="margin-top: 0;"><i class="fas fa-certificate"></i> Certifications OCUP</h4>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.8rem;"><strong>🥉 Associate</strong> – Débutant (2-4 semaines)</li>
+                <li style="margin-bottom: 0.8rem;"><strong>🥈 Professional</strong> – Intermédiaire (4-8 semaines)</li>
+                <li><strong>🥇 Expert</strong> – Avancé (8+ semaines)</li>
+            </ul>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">👉 <a href="javascript:void(0)">omg.org/ocup</a></p>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="footer-force">
+        <div style="font-size: 2rem; font-weight: 800; color: white; margin-bottom: 0.6rem;">🚀 FORCE N – Sénégal</div>
+        <p style="font-size: 1.1rem; margin-bottom: 0.8rem;">Programme national de formation aux métiers du numérique.</p>
+        <p style="opacity: 0.85;">Masterclass UML par <strong>Magath NAEL</strong> | © 2025 | Tous droits réservés</p>
+    </div>
+</div>
+
+<!-- ========== TOGGLE MODE SOMBRE ========== -->
+<button class="theme-toggle" id="theme-btn" title="Basculer mode sombre" aria-label="Mode sombre">
+    <i class="fas fa-moon"></i>
+</button>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+    (function() {
+        "use strict";
+
+        // ----- INITIALISATION MERMAID -----
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#f0f9ff',
+                primaryTextColor: '#003f5f',
+                primaryBorderColor: '#2a7faa',
+                lineColor: '#1d4e6b',
+                secondBkgColor: '#f0f8ff',
+                tertiaryColor: '#fafcfe',
+                fontSize: '14px'
+            },
+            flowchart: { useMaxWidth: true, htmlLabels: true },
+            sequence: { useMaxWidth: true, mirrorActors: true },
+            securityLevel: 'loose'
+        });
+
+        // ----- SECTION NAVIGATION -----
+        const sections = [
+            { name: "Définition UML", id: "definition" },
+            { name: "13 Diagrammes", id: "diagrammes" },
+            { name: "Diagramme Classes", id: "class-diagram" },
+            { name: "Relations UML", id: "relations" },
+            { name: "Exercices pratiques", id: "exercices" },
+            { name: "Diagrammes comportementaux", id: "comportementaux" },
+            { name: "Principes SOLID", id: "solid" },
+            { name: "Génération code", id: "code-generation" },
+            { name: "Outils UML", id: "outils" },
+            { name: "Ressources & Certifications", id: "ressources" }
+        ];
+
+        const toc = document.getElementById("toc-dynamic");
+        if (toc) {
+            sections.forEach(s => {
+                const div = document.createElement("div");
+                div.className = "toc-item";
+                div.innerHTML = `<a href="#${s.id}"><i class="fas fa-arrow-right"></i> ${s.name}</a>`;
+                toc.appendChild(div);
+            });
+        }
+
+        // ----- MODE SOMBRE -----
+        const themeBtn = document.getElementById("theme-btn");
+        const htmlEl = document.documentElement;
+        
+        themeBtn?.addEventListener("click", function() {
+            const currentTheme = htmlEl.getAttribute("data-theme");
+            const newTheme = currentTheme === "light" ? "dark" : "light";
+            htmlEl.setAttribute("data-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+            this.innerHTML = newTheme === "dark" 
+                ? '<i class="fas fa-sun"></i>' 
+                : '<i class="fas fa-moon"></i>';
+        });
+
+        // Charger le thème sauvegardé
+        const savedTheme = localStorage.getItem("theme") || "light";
+        htmlEl.setAttribute("data-theme", savedTheme);
+        if (themeBtn) {
+            themeBtn.innerHTML = savedTheme === "dark" 
+                ? '<i class="fas fa-sun"></i>' 
+                : '<i class="fas fa-moon"></i>';
+        }
+
+        // ----- EXERCICES -----
+        document.getElementById("showExercise1")?.addEventListener("click", function() {
+            const sol = document.getElementById("exercise1-solution");
+            sol.style.display = sol.style.display === "none" ? "block" : "none";
+        });
+
+        document.getElementById("showExercise2")?.addEventListener("click", function() {
+            const diag = document.getElementById("exercise2-diagram");
+            if (diag.style.display === "none" || !diag.style.display) {
+                diag.style.display = "block";
+                mermaid.init(undefined, diag.querySelectorAll(".mermaid"));
+            } else {
+                diag.style.display = "none";
+            }
+        });
+
+        // ----- SOLID PRINCIPES -----
+        const solidExamples = {
+            s: `🔴 Single Responsibility Principle
+
+❌ MAUVAIS :
+public class Client {
+    public void sauvegarder() { /* BD */ }
+    public void envoyer Email() { /* Email */ }
+    public void genererRapport() { /* Rapport */ }
+}
+
+✅ BON :
+public class Client { }
+public class ClientRepository {
+    public void sauvegarder(Client c) { }
+}
+public class NotificationService {
+    public void envoyerEmail(Client c) { }
+}`,
+
+            o: `🟠 Open/Closed Principle
+
+❌ MAUVAIS :
+public class Paiement {
+    public void payer(String type, double montant) {
+        if (type.equals("CB")) { /* CB */ }
+        else if (type.equals("PP")) { /* PayPal */ }
+    }
+}
+
+✅ BON :
+public interface IPaiement {
+    void payer(double montant);
+}
+public class CarteCredit implements IPaiement { }
+public class PayPal implements IPaiement { }`,
+
+            l: `🔵 Liskov Substitution Principle
+
+❌ MAUVAIS :
+public class Oiseau {
+    public void voler() { }
+}
+public class Pingouin extends Oiseau {
+    // Pingouin ne vole pas !
+}
+
+✅ BON :
+public class Oiseau { }
+public class OiseauVolant extends Oiseau {
+    public void voler() { }
+}`,
+
+            i: `🟣 Interface Segregation Principle
+
+❌ MAUVAIS :
+public interface IFichier {
+    void lire();
+    void ecrire();
+    void compresser();
+}
+
+✅ BON :
+public interface ILisible { void lire(); }
+public interface IEcriptible { void ecrire(); }
+public interface ICompressible { void compresser(); }`,
+
+            d: `🟢 Dependency Inversion Principle
+
+❌ MAUVAIS :
+public class Commande {
+    private StripePayment paiement;
+}
+
+✅ BON :
+public class Commande {
+    private IPaiement paiement;
+    public Commande(IPaiement p) { 
+        this.paiement = p; 
+    }
+}`
+        };
+
+        document.querySelectorAll(".solid-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const key = this.dataset.solid;
+                const display = document.getElementById("solid-display");
+                if (solidExamples[key]) {
+                    display.innerHTML = `<pre>${solidExamples[key]}</pre>`;
+                }
+            });
+        });
+
+        // ----- GÉNÉRATION DE CODE -----
+        const codeExamples = {
+            java: `public class Personne {
+    private String nom;
+    private int age;
+    
+    public Personne(String nom, int age) {
+        this.nom = nom;
+        this.age = age;
+    }
+    
+    public String getNom() {
+        return this.nom;
+    }
+    
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+    
+    public int getAge() {
+        return this.age;
+    }
+    
+    public void setAge(int age) {
+        this.age = age;
+    }
+}`,
+
+            python: `class Personne:
+    def __init__(self, nom: str, age: int):
+        self.__nom = nom
+        self.__age = age
+    
+    @property
+    def nom(self) -> str:
+        return self.__nom
+    
+    @nom.setter
+    def nom(self, nom: str):
+        self.__nom = nom
+    
+    @property
+    def age(self) -> int:
+        return self.__age
+    
+    @age.setter
+    def age(self, age: int):
+        self.__age = age`,
+
+            kotlin: `data class Personne(
+    var nom: String,
+    var age: Int
+) {
+    fun afficher() {
+        println("$nom, $age ans")
+    }
+}`
+        };
+
+        document.getElementById("gen-java")?.addEventListener("click", function() {
+            document.getElementById("code-output").innerHTML = codeExamples.java;
+        });
+
+        document.getElementById("gen-python")?.addEventListener("click", function() {
+            document.getElementById("code-output").innerHTML = codeExamples.python;
+        });
+
+        document.getElementById("gen-kotlin")?.addEventListener("click", function() {
+            document.getElementById("code-output").innerHTML = codeExamples.kotlin;
+        });
+
+        // ----- SCROLL SMOOTH -----
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener("click", function(e) {
+                const href = this.getAttribute("href");
+                if (href !== "#") {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                }
+            });
+        });
+
+        // ----- ANIMATIONS -----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("animate-in");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll("h2, h3, .card").forEach(el => {
+            observer.observe(el);
+        });
+    })();
+</script>
+
+</body>
+</html>
